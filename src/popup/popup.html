@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Defect Studio</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../public/icons/icon-32.png" alt="" class="logo" width="22" height="22" />
+        <h1>Defect Studio</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-settings" class="icon-btn" aria-label="Settings" title="Settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button type="button" id="btn-open-studio" class="pill-btn">Open Studio</button>
+      </div>
+    </header>
+
+    <section class="session-bar" aria-label="Active session">
+      <label class="sr-only" for="session-select">Active session</label>
+      <select id="session-select" class="session-select"></select>
+      <span id="session-count" class="count-badge" title="Captures in session">0</span>
+      <button type="button" id="btn-new-session" class="mini-btn" title="Create new session">+ New</button>
+    </section>
+
+    <main class="content">
+      <section class="card" aria-label="Quick capture">
+        <h2 class="section-title">Quick Capture</h2>
+        <div class="capture-grid">
+          <button type="button" id="btn-visible" class="action-tile">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8"></path></svg>
+            <span>Visible</span>
+            <small>⌥⇧S</small>
+          </button>
+          <button type="button" id="btn-fullpage" class="action-tile">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M9 7h6M9 12h6M9 17h4"></path></svg>
+            <span>Full Page</span>
+            <small>Scroll stitch</small>
+          </button>
+          <button type="button" id="btn-region" class="action-tile">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v4M2 6h4M18 2v4M18 6h4M6 22v-4M2 18h4M18 22v-4M18 18h4"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>
+            <span>Region</span>
+            <small>⌥⇧R</small>
+          </button>
+          <button type="button" id="btn-delayed" class="action-tile">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>
+            <span>Delayed</span>
+            <small>3s countdown</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Multi-size viewport matrix">
+        <div class="card-head">
+          <h2 class="section-title">Multi-Size Matrix</h2>
+          <div class="seg-toggle" role="group" aria-label="Matrix capture mode">
+            <button type="button" id="matrix-mode-visible" aria-pressed="true">Visible</button>
+            <button type="button" id="matrix-mode-full" aria-pressed="false">Full</button>
+          </div>
+        </div>
+        <div id="preset-chips" class="chip-grid" role="group" aria-label="Viewport presets"></div>
+        <button type="button" id="btn-matrix" class="primary-btn">Capture Matrix (3 sizes)</button>
+        <div id="progress-wrap" class="progress-wrap" hidden>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <span id="progress-label" class="progress-label">Preparing…</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Screen recording">
+        <div class="card-head">
+          <h2 class="section-title">Screen Recording</h2>
+          <span class="badge-mp4">MP4</span>
+        </div>
+        <div class="rec-row">
+          <label class="sr-only" for="rec-preset">Window size preset</label>
+          <select id="rec-preset" class="rec-select">
+            <option value="">Current Window Size</option>
+          </select>
+          <button type="button" id="btn-record" class="record-btn">
+            <span class="rec-dot" aria-hidden="true"></span>
+            Record in Studio →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="stamp-summary" class="stamp-summary"></span>
+      <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+    </footer>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
