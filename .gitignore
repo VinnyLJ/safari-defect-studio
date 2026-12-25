@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+vitest.config.ts.timestamp-*
+
+# macOS & editor files
+.DS_Store
+**/.DS_Store
+*.swp
+.vscode/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Xcode user state & derived build artifacts
+**/xcuserdata/
+**/*.xcuserstate
+xcode/**/build/
+DerivedData/

@@ -1,0 +1,23 @@
+{
+  "name": "safari-defect-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first Safari Web Extension (MV3) for multi-size screenshots, screen recordings with live & post annotations, corner URL/title stamps, configurable filenames, and Defect/Guidance report exports.",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "build:xcode": "npm run build && xcodebuild -project \"xcode/Defect Studio/Defect Studio.xcodeproj\" -scheme \"Defect Studio\" -configuration Debug build",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
