@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Defect Studio</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="../../public/icons/icon-32.png" alt="" width="24" height="24" class="logo" />
+        <h1>Defect Studio</h1>
+        <span class="subtitle">Local Safari Capture &amp; Annotation</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-mode-annotator" class="tab-btn" aria-pressed="true">Annotate</button>
+        <button type="button" id="btn-mode-recorder" class="tab-btn" aria-pressed="false">
+          <span class="rec-dot" aria-hidden="true"></span>
+          Record Screen
+        </button>
+        <button type="button" id="btn-mode-projects" class="tab-btn" aria-pressed="false">Projects &amp; Tags</button>
+        <button type="button" id="btn-mode-sitemap" class="tab-btn" aria-pressed="false">Sitemap</button>
+        <button type="button" id="btn-mode-qa" class="tab-btn" aria-pressed="false">QA Guide</button>
+        <button type="button" id="btn-compare-sheet" class="ghost-btn" title="Stitch screenshots into a labeled side-by-side comparison sheet">Compare Viewports</button>
+        <button type="button" id="btn-companion-app" class="ghost-btn" hidden title="Open Defect Studio companion app">Companion App</button>
+        <button type="button" id="btn-open-settings" class="ghost-btn">Settings</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Pane: Sessions & Evidence Tray -->
+      <aside class="pane pane-left" aria-label="Sessions and captures">
+        <div class="pane-section">
+          <div class="row-between">
+            <label for="studio-session-select" class="eyebrow">Project</label>
+            <div class="inline-btns">
+              <button type="button" id="btn-studio-edit-session" class="mini-btn" title="Edit project title & description">Edit</button>
+              <button type="button" id="btn-studio-new-session" class="mini-btn">+ New</button>
+              <button type="button" id="btn-studio-delete-session" class="mini-btn danger-text" title="Delete project">Del</button>
+            </div>
+          </div>
+          <select id="studio-session-select" class="input"></select>
+          <p id="studio-session-desc" class="session-desc-snippet" hidden></p>
+        </div>
+
+        <div class="tray-header">
+          <span class="eyebrow">Evidence (<span id="tray-count">0</span>)</span>
+          <div class="inline-btns">
+            <button type="button" id="btn-add-folder" class="mini-btn" title="Create export folder">+ Folder</button>
+            <label class="mini-btn file-label">
+              + Image
+              <input type="file" id="input-import-image" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="tray-filter-bar">
+          <input type="search" id="tray-search" class="input tray-search-input" placeholder="Search title, URL, tag…" aria-label="Filter captures" />
+          <div class="tray-filter-row">
+            <select id="tray-folder-filter" class="mini-select" aria-label="Filter by folder">
+              <option value="all">All folders</option>
+              <option value="ungrouped">Ungrouped</option>
+            </select>
+            <select id="tray-tag-filter" class="mini-select" aria-label="Filter by tag">
+              <option value="">All tags</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tray-list" class="tray-list" role="list"></div>
+
+        <div class="storage-footer">
+          <span id="storage-meter">Local storage: calculating…</span>
+        </div>
+      </aside>
+
+      <!-- Center Stage: Image Annotator OR Video Recorder/Player -->
+      <section class="pane pane-center" aria-label="Workspace canvas">
+        <!-- Image Annotator View -->
+        <div id="view-annotator" class="center-view">
+          <div class="toolbar-row">
+            <div id="annot-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Annotation tools" aria-controls="editor-canvas">
+              <div role="group" aria-label="Tools" class="tool-group">
+                <button type="button" data-tool="select" aria-pressed="false" aria-label="Select and move (V)" title="Select (V)">↖</button>
+                <button type="button" data-tool="arrow" aria-pressed="true" aria-label="Arrow (A)" title="Arrow (A)">↗</button>
+                <button type="button" data-tool="rect" aria-pressed="false" aria-label="Rectangle (R)" title="Rectangle (R)">▭</button>
+                <button type="button" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse (E)" title="Ellipse (E)">◯</button>
+                <button type="button" data-tool="pen" aria-pressed="false" aria-label="Pen (P)" title="Pen (P)">✎</button>
+                <button type="button" data-tool="highlighter" aria-pressed="false" aria-label="Highlighter (H)" title="Highlighter (H)">▰</button>
+                <button type="button" data-tool="callout" aria-pressed="false" aria-label="Numbered callout pin (N)" title="Callout # (N)">#</button>
+                <button type="button" data-tool="text" aria-pressed="false" aria-label="Text label (T)" title="Text (T)">T</button>
+                <button type="button" data-tool="blur" aria-pressed="false" aria-label="Blur and redact (B)" title="Blur/Redact (B)">▦</button>
+                <button type="button" data-tool="crop" aria-pressed="false" aria-label="Crop (C)" title="Crop (C)">⌌</button>
+              </div>
+              <span role="separator" aria-orientation="vertical"></span>
+              <div role="group" aria-label="Color" class="tool-group">
+                <button type="button" class="swatch-btn" data-color="#f43f5e" aria-pressed="true" aria-label="Coral red" title="Red" style="--sw:#f43f5e"></button>
+                <button type="button" class="swatch-btn" data-color="#f59e0b" aria-pressed="false" aria-label="Amber" title="Amber" style="--sw:#f59e0b"></button>
+                <button type="button" class="swatch-btn" data-color="#3b82f6" aria-pressed="false" aria-label="Blue" title="Blue" style="--sw:#3b82f6"></button>
+                <button type="button" class="swatch-btn" data-color="#10b981" aria-pressed="false" aria-label="Green" title="Green" style="--sw:#10b981"></button>
+                <button type="button" class="swatch-btn" data-color="#111827" aria-pressed="false" aria-label="Dark ink" title="Dark" style="--sw:#111827"></button>
+              </div>
+              <span role="separator" aria-orientation="vertical"></span>
+              <div role="group" aria-label="History" class="tool-group">
+                <button type="button" id="btn-undo" aria-disabled="true" aria-label="Undo" title="Undo (⌘Z)">↶</button>
+                <button type="button" id="btn-redo" aria-disabled="true" aria-label="Redo" title="Redo (⌘⇧Z)">↷</button>
+                <button type="button" id="btn-delete-selected" aria-disabled="true" aria-label="Delete selected annotation" title="Delete selected">⌫</button>
+                <button type="button" id="btn-clear-annotations" aria-label="Clear all annotations" title="Clear annotations">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-image stamp & zoom quick bar -->
+          <div class="subbar">
+            <div class="subbar-group">
+              <span class="sub-label">Stamp:</span>
+              <select id="per-asset-stamp" class="mini-select" aria-label="Corner stamp override for this screenshot">
+                <option value="default">Use Default</option>
+                <option value="off">Hidden</option>
+                <option value="top-left">Top-Left</option>
+                <option value="top-right">Top-Right</option>
+                <option value="bottom-left">Bottom-Left</option>
+                <option value="bottom-right">Bottom-Right</option>
+                <option value="bar-top">Outside Bar (Top)</option>
+                <option value="bar-bottom">Outside Bar (Bottom)</option>
+              </select>
+              <button type="button" id="btn-reset-crop" class="mini-btn" hidden>Reset Crop</button>
+            </div>
+            <div class="subbar-group meta-edit-group" id="asset-meta-bar">
+              <span class="sub-label">Folder:</span>
+              <select id="per-asset-folder" class="mini-select" aria-label="Export folder for this capture">
+                <option value="">Ungrouped</option>
+              </select>
+              <span class="sub-label">Tags:</span>
+              <input type="text" id="per-asset-tags" class="input mini-tag-input" placeholder="tag1, tag2" aria-label="Tags for this capture" />
+            </div>
+            <div class="subbar-group">
+              <button type="button" id="btn-zoom-out" class="mini-btn" aria-label="Zoom out">−</button>
+              <span id="zoom-readout" class="zoom-readout">Fit</span>
+              <button type="button" id="btn-zoom-in" class="mini-btn" aria-label="Zoom in">+</button>
+              <button type="button" id="btn-zoom-fit" class="mini-btn">Fit</button>
+            </div>
+          </div>
+
+          <div id="canvas-stage" class="canvas-stage">
+            <canvas id="editor-canvas"></canvas>
+            <div id="empty-state" class="empty-state">
+              <h2>No capture selected</h2>
+              <p>Use the <strong>Defect Studio</strong> Safari toolbar icon to capture a viewport, full page, region, or multi-size matrix — or drop an image file here.</p>
+            </div>
+          </div>
+
+          <div id="callout-legend" class="callout-legend" hidden></div>
+
+          <div class="bottom-bar">
+            <div class="inline-group">
+              <label for="export-size-select" class="sub-label">Size:</label>
+              <select id="export-size-select" class="mini-select"></select>
+            </div>
+            <div class="inline-group">
+              <button type="button" id="btn-copy-png" class="ghost-btn">Copy PNG</button>
+              <button type="button" id="btn-download-png" class="primary-btn">Download Image</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen Recorder View -->
+        <div id="view-recorder" class="center-view" hidden>
+          <div class="recorder-card">
+            <h2>Record Safari Tab or Window (MP4)</h2>
+            <p class="muted">Recording runs inside this Studio tab so closing the Safari toolbar popup never stops your capture. Safari will prompt you to choose which tab, window, or screen to share.</p>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Target Tab (for live overlay &amp; window sizing)</span>
+                <select id="rec-target-tab" class="input"></select>
+              </label>
+              <label class="field">
+                <span>Output Resolution</span>
+                <select id="rec-output-preset" class="input"></select>
+              </label>
+            </div>
+
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="rec-include-mic" /> Include microphone narration</label>
+              <label><input type="checkbox" id="rec-live-annotator" checked /> Enable live on-page annotator &amp; click ripples (<kbd>Alt+D</kbd>)</label>
+            </div>
+
+            <div class="rec-actions">
+              <button type="button" id="btn-rec-resize-tab" class="ghost-btn">Pre-size Target Window</button>
+              <button type="button" id="btn-rec-start" class="record-primary-btn">Start Recording</button>
+              <button type="button" id="btn-rec-pause" class="ghost-btn" hidden>Pause</button>
+              <button type="button" id="btn-rec-stop" class="primary-btn" hidden>Stop &amp; Save</button>
+              <span id="rec-timer" class="rec-timer" hidden>00:00</span>
+            </div>
+
+            <div id="rec-error" class="alert-box" hidden></div>
+          </div>
+        </div>
+
+        <!-- Video Player & Timestamp Note View -->
+        <div id="view-video" class="center-view" hidden>
+          <div class="video-stage">
+            <video id="video-player" controls playsinline></video>
+          </div>
+          <div class="video-controls-bar">
+            <div class="inline-group">
+              <span id="video-time-readout" class="mono">00:00.0</span>
+              <button type="button" id="btn-grab-frame" class="primary-btn">Grab Frame to Annotate</button>
+              <button type="button" id="btn-set-trim-in" class="mini-btn">Mark Start</button>
+              <button type="button" id="btn-set-trim-out" class="mini-btn">Mark End</button>
+              <span id="trim-readout" class="muted small"></span>
+            </div>
+            <button type="button" id="btn-download-video" class="ghost-btn">Download Video</button>
+          </div>
+          <div class="video-notes-panel">
+            <form id="video-note-form" class="note-form">
+              <select id="video-note-cat" class="mini-select" aria-label="Note category">
+                <option value="defect">Defect</option>
+                <option value="guidance">Guidance</option>
+                <option value="note">Note</option>
+              </select>
+              <input type="text" id="video-note-text" class="input" placeholder="Add a note pinned to current timestamp…" required />
+              <button type="submit" class="ghost-btn">Add Note</button>
+            </form>
+            <ul id="video-notes-list" class="notes-list"></ul>
+          </div>
+        </div>
+
+        <!-- Projects & Tag Usage Analytics View -->
+        <div id="view-projects" class="center-view scrollable-view" hidden></div>
+
+        <!-- Sitemap Discovery, Crawl & Visual Tree View -->
+        <div id="view-sitemap" class="center-view scrollable-view" hidden></div>
+
+        <!-- Optional QA / Regression Guide Workbench (Hybrid B+C) -->
+        <div id="view-qa" class="center-view scrollable-view" hidden></div>
+      </section>
+
+      <!-- Right Pane: Defect & Guidance Report Builder -->
+      <aside class="pane pane-right" aria-label="Report builder and export">
+        <div class="pane-section">
+          <div class="seg-toggle full" role="group" aria-label="Report template mode">
+            <button type="button" id="btn-report-defect" aria-pressed="true">Defect Report</button>
+            <button type="button" id="btn-report-guidance" aria-pressed="false">Guidance / Review</button>
+          </div>
+        </div>
+
+        <div class="report-fields">
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="rpt-title" class="input" placeholder="e.g., Checkout CTA wraps awkwardly on Mobile S" />
+          </label>
+
+          <div class="form-grid">
+            <label class="field" id="field-severity">
+              <span>Severity</span>
+              <select id="rpt-severity" class="input">
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label class="field" id="field-feedback-type" hidden>
+              <span>Feedback Type</span>
+              <select id="rpt-feedback-type" class="input">
+                <option value="ux-visual">UX / Visual</option>
+                <option value="responsive">Responsive</option>
+                <option value="implementation">Implementation</option>
+                <option value="copy">Copy / Content</option>
+                <option value="accessibility">Accessibility</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Area / Component</span>
+              <input type="text" id="rpt-component" class="input" placeholder="e.g., Header, Checkout" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="lbl-summary">Summary</span>
+            <textarea id="rpt-summary" class="input textarea" rows="2" placeholder="Brief context…"></textarea>
+          </label>
+
+          <label class="field">
+            <div class="row-between">
+              <span id="lbl-steps">Steps to Reproduce (one per line)</span>
+              <button type="button" id="btn-sync-callouts" class="link-btn">Sync callouts</button>
+            </div>
+            <textarea id="rpt-steps" class="input textarea" rows="3" placeholder="1. Open page&#10;2. Resize to 375×812"></textarea>
+          </label>
+
+          <div id="defect-only-fields">
+            <label class="field">
+              <span>Expected Behavior</span>
+              <textarea id="rpt-expected" class="input textarea" rows="2"></textarea>
+            </label>
+            <label class="field">
+              <span>Actual Behavior</span>
+              <textarea id="rpt-actual" class="input textarea" rows="2"></textarea>
+            </label>
+          </div>
+
+          <label class="field" id="field-next-steps" hidden>
+            <span>Recommended Next Steps</span>
+            <textarea id="rpt-next-steps" class="input textarea" rows="2"></textarea>
+          </label>
+
+          <div class="field">
+            <div class="row-between">
+              <span>Format Target</span>
+              <select id="rpt-format" class="mini-select" aria-label="Markdown format target">
+                <option value="github">GitHub / Markdown</option>
+                <option value="jira">Jira Wiki</option>
+                <option value="slack">Slack mrkdwn</option>
+              </select>
+            </div>
+            <pre id="rpt-preview" class="md-preview"></pre>
+          </div>
+        </div>
+
+        <div class="export-footer">
+          <div class="row-between">
+            <label for="zip-layout-select" class="sub-label">ZIP structure:</label>
+            <select id="zip-layout-select" class="mini-select" aria-label="ZIP export folder structure">
+              <option value="folders">By Folder</option>
+              <option value="flat">Flat</option>
+              <option value="viewport">By Viewport</option>
+            </select>
+          </div>
+          <button type="button" id="btn-copy-report" class="ghost-btn full">Copy Report Markup</button>
+          <button type="button" id="btn-export-zip" class="primary-btn full">Export .zip Evidence Bundle</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Native Modal Dialog: Settings (Stamp, File Naming, Presets) -->
+    <dialog id="settings-dialog" class="modal-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="modal-body">
+        <div class="modal-header">
+          <h2 id="settings-title">Defect Studio Settings</h2>
+          <button type="submit" value="cancel" class="mini-btn">Close</button>
+        </div>
+
+        <div class="modal-sections">
+          <!-- Section 1: Corner Stamp -->
+          <section class="settings-card">
+            <h3>Screenshot Corner Stamp (URL / Page Title)</h3>
+            <label class="check-line"><input type="checkbox" id="set-stamp-enabled" /> Show metadata stamp on screenshots (non-destructive)</label>
+            <div class="check-grid">
+              <label><input type="checkbox" id="set-stamp-title" /> Page Title</label>
+              <label><input type="checkbox" id="set-stamp-url" /> Web URL</label>
+              <label><input type="checkbox" id="set-stamp-strip-query" /> Strip URL query params</label>
+              <label><input type="checkbox" id="set-stamp-viewport" /> Viewport Size</label>
+              <label><input type="checkbox" id="set-stamp-time" /> Timestamp</label>
+            </div>
+            <div class="form-grid-3">
+              <label class="field">
+                <span>Corner</span>
+                <select id="set-stamp-corner" class="input">
+                  <option value="top-left">Top-Left</option>
+                  <option value="top-right">Top-Right</option>
+                  <option value="bottom-left">Bottom-Left</option>
+                  <option value="bottom-right">Bottom-Right</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Style</span>
+                <select id="set-stamp-placement" class="input">
+                  <option value="overlay">Overlay Pill (inside corner)</option>
+                  <option value="outside-bar">Outside Margin Bar (zero overlap)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Theme / Size</span>
+                <div class="inline-group">
+                  <select id="set-stamp-theme" class="input" aria-label="Stamp theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="auto">Auto</option>
+                  </select>
+                  <select id="set-stamp-fontsize" class="input" aria-label="Stamp font size">
+                    <option value="sm">S</option>
+                    <option value="md">M</option>
+                    <option value="lg">L</option>
+                  </select>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 2: File Naming -->
+          <section class="settings-card">
+            <h3>Export File Naming</h3>
+            <div class="check-grid">
+              <label><input type="checkbox" id="set-fn-title" /> Page Title</label>
+              <label><input type="checkbox" id="set-fn-size" /> Viewport Size</label>
+              <label><input type="checkbox" id="set-fn-preset" /> Preset Name</label>
+              <label><input type="checkbox" id="set-fn-timestamp" /> Timestamp</label>
+              <label><input type="checkbox" id="set-fn-strip-query" /> Strip URL query params</label>
+            </div>
+            <div class="form-grid-3">
+              <label class="field">
+                <span>Web URL in filename</span>
+                <select id="set-fn-url" class="input">
+                  <option value="none">None</option>
+                  <option value="host">Host only</option>
+                  <option value="host-path">Host + Path</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Separator</span>
+                <select id="set-fn-sep" class="input">
+                  <option value="-">Hyphen (-)</option>
+                  <option value="_">Underscore (_)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Max Length</span>
+                <input type="number" id="set-fn-maxlen" class="input" min="20" max="180" value="160" />
+              </label>
+            </div>
+            <label class="check-line"><input type="checkbox" id="set-fn-custom-toggle" /> Use custom filename pattern</label>
+            <div id="custom-pattern-wrap" hidden>
+              <input type="text" id="set-fn-pattern" class="input mono" placeholder="{host}_{title}_{size}_{date}" />
+              <div id="token-chips" class="token-chips"></div>
+            </div>
+            <div class="preview-line">
+              <span class="sub-label">Preview:</span>
+              <code id="set-fn-preview" class="mono"></code>
+            </div>
+          </section>
+
+          <!-- Section 3: Custom Viewport Presets -->
+          <section class="settings-card">
+            <h3>Viewport Matrix Presets</h3>
+            <div id="set-viewport-list" class="preset-list"></div>
+            <div class="inline-group add-preset-row">
+              <input type="text" id="add-vp-name" class="input" placeholder="Preset name" />
+              <input type="number" id="add-vp-w" class="input num-in" placeholder="W" min="240" max="3840" />
+              <input type="number" id="add-vp-h" class="input num-in" placeholder="H" min="240" max="2160" />
+              <button type="button" id="btn-add-vp" class="ghost-btn">Add Size</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" value="cancel" class="ghost-btn">Cancel</button>
+          <button type="button" id="btn-save-settings" class="primary-btn">Save Settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Native Modal Dialog: Text / Callout Note Input -->
+    <dialog id="text-dialog" class="modal-dialog small-dialog" aria-labelledby="text-dialog-title">
+      <form method="dialog" class="modal-body">
+        <h3 id="text-dialog-title">Note</h3>
+        <input type="text" id="text-dialog-input" class="input" autocomplete="off" />
+        <div class="modal-footer">
+          <button type="submit" value="cancel" class="ghost-btn">Cancel</button>
+          <button type="submit" value="ok" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Native Modal Dialog: Create / Edit Project -->
+    <dialog id="project-dialog" class="modal-dialog small-dialog" aria-labelledby="project-dialog-title">
+      <form method="dialog" class="modal-body">
+        <h3 id="project-dialog-title">New Project</h3>
+        <label class="field">
+          <span>Project Title</span>
+          <input type="text" id="project-dialog-name" class="input" placeholder="e.g., Checkout Redesign QA" required autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Description (optional)</span>
+          <textarea id="project-dialog-desc" class="input textarea" rows="3" placeholder="Scope, environment, ticket links, or QA notes…"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="submit" value="cancel" class="ghost-btn">Cancel</button>
+          <button type="submit" value="ok" class="primary-btn">Save Project</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Native Modal Dialog: Import QA Guide / Tasklist -->
+    <dialog id="qa-import-dialog" class="modal-dialog small-dialog" aria-labelledby="qa-import-dialog-title">
+      <form method="dialog" class="modal-body">
+        <h3 id="qa-import-dialog-title">Import QA Guide</h3>
+        <label class="field">
+          <span>Choose File (.md, .csv, .json, .txt)</span>
+          <input type="file" id="qa-import-file" accept=".md,.markdown,.csv,.json,.txt,text/plain,text/markdown,text/csv,application/json" />
+        </label>
+        <label class="field">
+          <span>Or Paste Checklist / Tasks</span>
+          <textarea id="qa-import-text" class="input textarea" rows="7" placeholder="## Checkout&#10;- [ ] Cart badge updates&#10;- [?] Verify Apple Pay on Safari&#10;- [!] Promo code applies discount"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="submit" value="cancel" class="ghost-btn">Cancel</button>
+          <button type="submit" value="ok" class="primary-btn">Import Tasks</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Accessible Status Live Region & Toast Region -->
+    <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+    <div id="toast-region" role="region" aria-label="Notifications" class="toast-region"></div>
+
+    <script type="module" src="./studio.ts"></script>
+  </body>
+</html>

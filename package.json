@@ -1,6 +1,6 @@
 {
   "name": "safari-defect-studio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Privacy-first Safari Web Extension (MV3) for multi-size screenshots, screen recordings with live & post annotations, corner URL/title stamps, configurable filenames, and Defect/Guidance report exports.",

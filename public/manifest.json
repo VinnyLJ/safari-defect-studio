@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Defect Studio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Capture responsive multi-size screenshots and MP4 recordings, annotate live or post-capture, stamp page URL/title, customize filenames, and export Defect or Guidance reports.",
   "permissions": [
     "activeTab",
