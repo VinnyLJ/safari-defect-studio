@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Defect Studio hero banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0f16" />
+      <stop offset="55%" stop-color="#131929" />
+      <stop offset="100%" stop-color="#191d3a" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <radialGradient id="glowIndigo" cx="84%" cy="32%" r="40%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="14%" cy="88%" r="36%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#283044" stroke-opacity="0.32" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="url(#bgGrad)" stroke="#283044" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="url(#grid)" />
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="url(#glowIndigo)" />
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="url(#glowEmerald)" />
+
+  <!-- Decorative Accent Bar -->
+  <rect x="48" y="42" width="44" height="4" rx="2" fill="url(#accentGrad)" />
+
+  <!-- Logo Emblem -->
+  <g transform="translate(48, 66)">
+    <rect x="0" y="0" width="76" height="76" rx="18" fill="url(#accentGrad)" />
+    <rect x="4" y="4" width="68" height="68" rx="14" fill="#141923" fill-opacity="0.22" />
+    <!-- Viewfinder Corners -->
+    <path d="M 18 28 L 18 18 L 28 18" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 48 18 L 58 18 L 58 28" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 58 48 L 58 58 L 48 58" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 28 58 L 18 58 L 18 48" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Annotation Dot / Lens -->
+    <circle cx="38" cy="38" r="10" fill="none" stroke="#ffffff" stroke-width="3" />
+    <circle cx="52" cy="24" r="5.5" fill="#f43f5e" stroke="#141923" stroke-width="2" />
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="144" y="102" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="46" font-weight="800" fill="#f3f4f6" letter-spacing="-0.8">Defect Studio</text>
+  <text x="144" y="135" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="18.5" font-weight="500" fill="#b4bed2">Privacy-First Safari Web Extension for Visual QA, Multi-Viewport Capture &amp; Dual-Layer Reporting</text>
+
+  <!-- Right-side Trust Card -->
+  <g transform="translate(888, 56)">
+    <rect x="0" y="0" width="264" height="108" rx="14" fill="#141923" fill-opacity="0.92" stroke="#313b54" stroke-width="1.5" />
+    <circle cx="24" cy="28" r="5" fill="#10b981" />
+    <text x="38" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#10b981">100% LOCAL STORAGE</text>
+    <text x="20" y="60" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600" fill="#f3f4f6">Zero External Runtime Deps</text>
+    <text x="20" y="81" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" fill="#98a2b8">MV3 Extension + macOS Companion</text>
+    <rect x="190" y="66" width="54" height="22" rx="6" fill="#6366f1" fill-opacity="0.22" stroke="#6366f1" stroke-opacity="0.55" />
+    <text x="217" y="81" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#c7d2fe">v3.1.2</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="48" y1="196" x2="1152" y2="196" stroke="#283044" stroke-width="1" />
+
+  <!-- 5 Capability Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">
+    <!-- Pill 1 -->
+    <g transform="translate(48, 224)">
+      <rect x="0" y="0" width="210" height="50" rx="12" fill="#141923" stroke="#2e3852" stroke-width="1.5" />
+      <circle cx="24" cy="25" r="7" fill="#6366f1" fill-opacity="0.25" stroke="#818cf8" stroke-width="2" />
+      <text x="42" y="30" fill="#e5e9f0">Multi-Viewport Capture</text>
+    </g>
+    <!-- Pill 2 -->
+    <g transform="translate(272, 224)">
+      <rect x="0" y="0" width="210" height="50" rx="12" fill="#141923" stroke="#2e3852" stroke-width="1.5" />
+      <circle cx="24" cy="25" r="7" fill="#f43f5e" fill-opacity="0.22" stroke="#f43f5e" stroke-width="2" />
+      <text x="42" y="30" fill="#e5e9f0">Live &amp; Post Annotator</text>
+    </g>
+    <!-- Pill 3 -->
+    <g transform="translate(496, 224)">
+      <rect x="0" y="0" width="216" height="50" rx="12" fill="#141923" stroke="#2e3852" stroke-width="1.5" />
+      <circle cx="24" cy="25" r="7" fill="#3b82f6" fill-opacity="0.22" stroke="#60a5fa" stroke-width="2" />
+      <text x="42" y="30" fill="#e5e9f0">Projects, Folders &amp; Tags</text>
+    </g>
+    <!-- Pill 4 -->
+    <g transform="translate(726, 224)">
+      <rect x="0" y="0" width="218" height="50" rx="12" fill="#141923" stroke="#2e3852" stroke-width="1.5" />
+      <circle cx="24" cy="25" r="7" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2" />
+      <text x="42" y="30" fill="#e5e9f0">Read-Only Sitemap Crawl</text>
+    </g>
+    <!-- Pill 5 -->
+    <g transform="translate(958, 224)">
+      <rect x="0" y="0" width="194" height="50" rx="12" fill="#141923" stroke="#2e3852" stroke-width="1.5" />
+      <circle cx="24" cy="25" r="7" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2" />
+      <text x="42" y="30" fill="#e5e9f0">Optional QA Guide</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="ZIP export archive structure layouts">
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1196" height="376" rx="16" fill="#0c0f16" stroke="#283044" stroke-width="2" />
+
+  <text x="32" y="34" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" fill="#98a2b8" letter-spacing="0.8">ZERO-DEPENDENCY ZIP EXPORT LAYOUTS</text>
+  <text x="1168" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#6366f1">src/shared/zip.ts  ·  CRC32 Stored Archiver</text>
+
+  <!-- Card 1: By Folder -->
+  <g transform="translate(32, 54)">
+    <rect x="0" y="0" width="364" height="226" rx="12" fill="#141923" stroke="#6366f1" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="0" y="0" width="364" height="38" rx="12" fill="#1a2133" />
+    <rect x="0" y="26" width="364" height="12" fill="#1a2133" />
+    <text x="18" y="24" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#f3f4f6">By Folder</text>
+    <rect x="278" y="9" width="70" height="20" rx="10" fill="#6366f1" fill-opacity="0.25" />
+    <text x="313" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#c7d2fe">DEFAULT</text>
+
+    <g transform="translate(18, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#818cf8" font-weight="700">q4-checkout-audit/</text>
+      <text x="12" y="22" fill="#e2e8f0">├── checkout-flow/</text>
+      <text x="12" y="42" fill="#98a2b8">│   ├── 01_cart_390x844.png</text>
+      <text x="12" y="62" fill="#98a2b8">│   └── 02_cart_1440x900.png</text>
+      <text x="12" y="82" fill="#e2e8f0">├── ungrouped/</text>
+      <text x="12" y="102" fill="#98a2b8">│   └── 03_promo-flow.mp4</text>
+      <text x="12" y="122" fill="#6ee7b7">├── REPORT.md</text>
+      <text x="12" y="142" fill="#6ee7b7">├── comparison-sheet.png</text>
+      <text x="12" y="162" fill="#6ee7b7">└── metadata.json</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Flat -->
+  <g transform="translate(418, 54)">
+    <rect x="0" y="0" width="364" height="226" rx="12" fill="#141923" stroke="#283044" stroke-width="1.5" />
+    <rect x="0" y="0" width="364" height="38" rx="12" fill="#181e2c" />
+    <rect x="0" y="26" width="364" height="12" fill="#181e2c" />
+    <text x="18" y="24" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#f3f4f6">Flat Archive</text>
+    <rect x="278" y="9" width="70" height="20" rx="10" fill="#334155" />
+    <text x="313" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#cbd5e1">SINGLE</text>
+
+    <g transform="translate(18, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#818cf8" font-weight="700">q4-checkout-audit/</text>
+      <text x="12" y="22" fill="#98a2b8">├── 01_checkout_cart_390x844.png</text>
+      <text x="12" y="42" fill="#98a2b8">├── 02_checkout_cart_1440x900.png</text>
+      <text x="12" y="62" fill="#98a2b8">├── 03_promo-flow.mp4</text>
+      <text x="12" y="82" fill="#6ee7b7">├── REPORT.md</text>
+      <text x="12" y="102" fill="#6ee7b7">├── comparison-sheet.png</text>
+      <text x="12" y="122" fill="#6ee7b7">└── metadata.json</text>
+      <text x="12" y="156" font-family="-apple-system, sans-serif" font-size="11" fill="#64748b">All captures at archive root with</text>
+      <text x="12" y="170" font-family="-apple-system, sans-serif" font-size="11" fill="#64748b">unique deduplicated filenames.</text>
+    </g>
+  </g>
+
+  <!-- Card 3: By Viewport -->
+  <g transform="translate(804, 54)">
+    <rect x="0" y="0" width="364" height="226" rx="12" fill="#141923" stroke="#283044" stroke-width="1.5" />
+    <rect x="0" y="0" width="364" height="38" rx="12" fill="#181e2c" />
+    <rect x="0" y="26" width="364" height="12" fill="#181e2c" />
+    <text x="18" y="24" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#f3f4f6">By Viewport</text>
+    <rect x="256" y="9" width="92" height="20" rx="10" fill="#334155" />
+    <text x="302" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#cbd5e1">RESPONSIVE</text>
+
+    <g transform="translate(18, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="0" y="0" fill="#818cf8" font-weight="700">q4-checkout-audit/</text>
+      <text x="12" y="22" fill="#e2e8f0">├── 390x844/</text>
+      <text x="12" y="42" fill="#98a2b8">│   └── 01_cart_390x844.png</text>
+      <text x="12" y="62" fill="#e2e8f0">├── 1440x900/</text>
+      <text x="12" y="82" fill="#98a2b8">│   └── 02_cart_1440x900.png</text>
+      <text x="12" y="102" fill="#e2e8f0">├── recordings/</text>
+      <text x="12" y="122" fill="#98a2b8">│   └── 03_promo-flow.mp4</text>
+      <text x="12" y="142" fill="#6ee7b7">├── REPORT.md</text>
+      <text x="12" y="162" fill="#6ee7b7">└── metadata.json</text>
+    </g>
+  </g>
+
+  <!-- Conditional qa/ Bundle Strip -->
+  <g transform="translate(32, 298)">
+    <rect x="0" y="0" width="1136" height="62" rx="12" fill="#13221d" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5" />
+    <rect x="18" y="19" width="128" height="24" rx="6" fill="#10b981" fill-opacity="0.22" />
+    <text x="82" y="35" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">OPTIONAL qa/</text>
+
+    <text x="166" y="27" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#f3f4f6">Bundled automatically only when a project has saved QA Guides</text>
+    <text x="166" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#a7f3d0">qa/QA_OVERVIEW.md  ·  qa/QA_DETAILED.md  ·  qa/QA_REPORT.html  ·  qa/guides.json</text>
+  </g>
+</svg>

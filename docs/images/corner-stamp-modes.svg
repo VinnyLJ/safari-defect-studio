@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Corner stamp modes and filename templating">
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1196" height="356" rx="16" fill="#0c0f16" stroke="#283044" stroke-width="2" />
+
+  <text x="32" y="34" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" fill="#98a2b8" letter-spacing="0.8">CORNER METADATA STAMPING &amp; CONFIGURABLE FILENAMES</text>
+
+  <!-- Card A: Overlay Pill Mode -->
+  <g transform="translate(32, 52)">
+    <rect x="0" y="0" width="554" height="196" rx="12" fill="#141923" stroke="#283044" stroke-width="1.5" />
+    <text x="20" y="28" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="15" font-weight="700" fill="#f3f4f6">Overlay Pill Mode</text>
+    <rect x="424" y="12" width="112" height="22" rx="11" fill="#6366f1" fill-opacity="0.22" stroke="#6366f1" stroke-opacity="0.5" />
+    <text x="480" y="27" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#c7d2fe">TL · TR · BL · BR</text>
+
+    <!-- Mock Screenshot -->
+    <g transform="translate(20, 44)">
+      <rect x="0" y="0" width="514" height="122" rx="7" fill="#e2e8f0" stroke="#313b54" />
+      <rect x="0" y="0" width="514" height="24" rx="7" fill="#1e293b" />
+      <rect x="0" y="16" width="514" height="8" fill="#1e293b" />
+      <rect x="18" y="38" width="180" height="12" rx="3" fill="#475569" />
+      <rect x="18" y="58" width="290" height="8" rx="3" fill="#94a3b8" />
+      <rect x="18" y="74" width="240" height="8" rx="3" fill="#94a3b8" />
+      <rect x="378" y="38" width="116" height="62" rx="6" fill="#cbd5e1" stroke="#94a3b8" />
+
+      <!-- Floating Corner Pill (Bottom-Right) -->
+      <rect x="192" y="88" width="312" height="26" rx="13" fill="#0f172a" fill-opacity="0.9" stroke="#6366f1" stroke-width="1" />
+      <circle cx="206" cy="101" r="3.5" fill="#10b981" />
+      <text x="216" y="105" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#f8fafc">Pricing · app.example.com/plans · 1440×900</text>
+    </g>
+
+    <text x="20" y="184" font-family="-apple-system, sans-serif" font-size="11.5" fill="#98a2b8">Preserves original image dimensions with a high-contrast pill in any corner.</text>
+  </g>
+
+  <!-- Card B: Outside Margin Bar Mode -->
+  <g transform="translate(614, 52)">
+    <rect x="0" y="0" width="554" height="196" rx="12" fill="#141923" stroke="#283044" stroke-width="1.5" />
+    <text x="20" y="28" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="15" font-weight="700" fill="#f3f4f6">Outside Margin Bar Mode</text>
+    <rect x="410" y="12" width="126" height="22" rx="11" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.5" />
+    <text x="473" y="27" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">0px Covered</text>
+
+    <!-- Mock Screenshot + Appended Bar -->
+    <g transform="translate(20, 44)">
+      <rect x="0" y="0" width="514" height="96" rx="6" fill="#e2e8f0" stroke="#313b54" />
+      <rect x="0" y="0" width="514" height="24" rx="6" fill="#1e293b" />
+      <rect x="0" y="16" width="514" height="8" fill="#1e293b" />
+      <rect x="18" y="38" width="180" height="12" rx="3" fill="#475569" />
+      <rect x="18" y="58" width="290" height="8" rx="3" fill="#94a3b8" />
+      <rect x="18" y="74" width="240" height="8" rx="3" fill="#94a3b8" />
+      <rect x="378" y="38" width="116" height="46" rx="6" fill="#cbd5e1" stroke="#94a3b8" />
+
+      <!-- Appended Margin Bar -->
+      <rect x="0" y="96" width="514" height="26" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+      <text x="12" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#f8fafc">Pricing  |  app.example.com/plans  |  1440×900  |  2026-12-24 19:30</text>
+    </g>
+
+    <text x="20" y="184" font-family="-apple-system, sans-serif" font-size="11.5" fill="#98a2b8">Appends an external strip outside the capture so every pixel stays unobstructed.</text>
+  </g>
+
+  <!-- Bottom Strip: Configurable Filename Pattern -->
+  <g transform="translate(32, 266)">
+    <rect x="0" y="0" width="1136" height="72" rx="12" fill="#141923" stroke="#283044" stroke-width="1.5" />
+    <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#98a2b8" letter-spacing="0.6">FILENAME TOKENS</text>
+
+    <g transform="translate(148, 10)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">
+      <rect x="0" y="0" width="74" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="37" y="15" text-anchor="middle" fill="#c7d2fe">{folder}</text>
+      <rect x="82" y="0" width="68" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="116" y="15" text-anchor="middle" fill="#c7d2fe">{title}</text>
+      <rect x="158" y="0" width="60" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="188" y="15" text-anchor="middle" fill="#c7d2fe">{host}</text>
+      <rect x="226" y="0" width="54" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="253" y="15" text-anchor="middle" fill="#c7d2fe">{url}</text>
+      <rect x="288" y="0" width="74" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="325" y="15" text-anchor="middle" fill="#c7d2fe">{preset}</text>
+      <rect x="370" y="0" width="60" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="400" y="15" text-anchor="middle" fill="#c7d2fe">{size}</text>
+      <rect x="438" y="0" width="60" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="468" y="15" text-anchor="middle" fill="#c7d2fe">{tags}</text>
+      <rect x="506" y="0" width="60" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="536" y="15" text-anchor="middle" fill="#c7d2fe">{date}</text>
+      <rect x="574" y="0" width="96" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="622" y="15" text-anchor="middle" fill="#c7d2fe">{timestamp}</text>
+      <rect x="678" y="0" width="82" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="719" y="15" text-anchor="middle" fill="#c7d2fe">{session}</text>
+      <rect x="768" y="0" width="68" height="22" rx="5" fill="#1e2535" stroke="#313b54" /><text x="802" y="15" text-anchor="middle" fill="#c7d2fe">{index}</text>
+    </g>
+
+    <text x="20" y="54" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#98a2b8" letter-spacing="0.6">EXAMPLE OUTPUT</text>
+    <rect x="148" y="38" width="968" height="24" rx="5" fill="#0c0f16" stroke="#283044" />
+    <text x="160" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6ee7b7">01_checkout-flow_app-example-com_pricing_390x844_layout-mobile_2026-12-24.png</text>
+  </g>
+</svg>

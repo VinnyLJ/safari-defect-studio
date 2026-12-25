@@ -60,7 +60,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 
         switch action {
         case .ping:
-            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "3.1.1"
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "3.1.2"
             let data: [String: Any] = [
                 "version": version,
                 "osVersion": ProcessInfo.processInfo.operatingSystemVersionString,
