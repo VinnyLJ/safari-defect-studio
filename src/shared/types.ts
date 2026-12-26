@@ -393,9 +393,13 @@ export function createDefaultReportDraft(): ReportDraft {
 }
 
 export function createId(prefix = 'id'): string {
-  const rand =
-    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID().slice(0, 8)
-      : Math.random().toString(36).slice(2, 10);
+  let rand: string;
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    rand = crypto.randomUUID().slice(0, 8);
+  } else {
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    rand = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
   return `${prefix}_${Date.now().toString(36)}_${rand}`;
 }
