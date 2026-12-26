@@ -48,6 +48,6 @@ jobs:
             echo "AI summary was empty after sanitization; skipping comment."
             exit 0
           fi
-          gh issue comment "$ISSUE_NUMBER" --body "*(Automated AI summary — verify against the issue above.)*
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "*(Automated AI summary — verify against the issue above.)*
 
           $CLEAN_RESPONSE"
