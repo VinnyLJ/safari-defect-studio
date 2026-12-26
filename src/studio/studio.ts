@@ -337,7 +337,15 @@ function renderCalloutLegend(): void {
     chip.className = 'callout-chip';
     chip.style.border = '1px solid var(--border)';
     chip.style.cursor = 'pointer';
-    chip.innerHTML = `<span class="callout-num" style="background:${c.color}">${c.number}</span><span>${c.note || 'Click to add note…'}</span>`;
+    const numSpan = document.createElement('span');
+    numSpan.className = 'callout-num';
+    numSpan.style.background = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c.color)
+      ? c.color
+      : '#e11d48';
+    numSpan.textContent = String(c.number);
+    const noteSpan = document.createElement('span');
+    noteSpan.textContent = c.note || 'Click to add note…';
+    chip.append(numSpan, noteSpan);
     chip.addEventListener('click', () => {
       promptTextModal(`Callout #${c.number} note`, c.note, (val) => {
         if (val !== null) {
@@ -516,7 +524,11 @@ async function renderTrayCard(asset: CaptureAsset): Promise<HTMLElement> {
     asset.kind === 'video'
       ? `${asset.videoNotes?.length ?? 0} notes`
       : `${asset.annotations.length} mark${asset.annotations.length === 1 ? '' : 's'}`;
-  badges.innerHTML = `<span>${vpText}</span><span>${annText}</span>`;
+  const vpSpan = document.createElement('span');
+  vpSpan.textContent = vpText;
+  const annSpan = document.createElement('span');
+  annSpan.textContent = annText;
+  badges.append(vpSpan, annSpan);
 
   card.append(metaRow, badges);
 
@@ -1354,10 +1366,32 @@ recStartBtn.addEventListener('click', async () => {
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     recError.hidden = false;
-    recError.innerHTML =
-      msg.includes('NotAllowedError') || msg.toLowerCase().includes('denied') || msg.toLowerCase().includes('permission')
-        ? `<strong>Screen recording permission required.</strong><br/>Enable <em>Safari</em> in <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>, then try again.`
-        : `<strong>Could not start recording:</strong> ${msg}`;
+    recError.replaceChildren();
+    if (
+      msg.includes('NotAllowedError') ||
+      msg.toLowerCase().includes('denied') ||
+      msg.toLowerCase().includes('permission')
+    ) {
+      const heading = document.createElement('strong');
+      heading.textContent = 'Screen recording permission required.';
+      const appName = document.createElement('em');
+      appName.textContent = 'Safari';
+      const pathEl = document.createElement('strong');
+      pathEl.textContent = 'System Settings → Privacy & Security → Screen & System Audio Recording';
+      recError.append(
+        heading,
+        document.createElement('br'),
+        'Enable ',
+        appName,
+        ' in ',
+        pathEl,
+        ', then try again.'
+      );
+    } else {
+      const heading = document.createElement('strong');
+      heading.textContent = 'Could not start recording: ';
+      recError.append(heading, msg);
+    }
   }
 });
 

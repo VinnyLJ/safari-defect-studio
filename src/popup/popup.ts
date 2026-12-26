@@ -64,7 +64,9 @@ function renderPresetChips(): void {
     btn.type = 'button';
     btn.className = 'chip';
     btn.setAttribute('aria-pressed', String(selectedPresetIds.has(preset.id)));
-    btn.innerHTML = `${preset.name} <small>${preset.width}×${preset.height}</small>`;
+    const sizeEl = document.createElement('small');
+    sizeEl.textContent = `${preset.width}×${preset.height}`;
+    btn.append(`${preset.name} `, sizeEl);
     btn.addEventListener('click', () => {
       if (selectedPresetIds.has(preset.id)) {
         selectedPresetIds.delete(preset.id);
