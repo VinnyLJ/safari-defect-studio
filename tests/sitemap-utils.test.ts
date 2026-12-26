@@ -6,7 +6,7 @@ import {
   parseRobotsTxtSitemaps,
   parseSitemapXml
 } from '../src/shared/sitemap-utils';
-import type { SitemapNode } from '../src/shared/types';
+import { createId, type SitemapNode } from '../src/shared/types';
 
 describe('sitemap utilities', () => {
   it('normalizes URLs and strips hashes and trailing slashes', () => {
@@ -75,5 +75,19 @@ describe('sitemap utilities', () => {
     expect(roots[0].rolledUpStatus).toBe('error');
     expect(roots[0].children[0].label).toBe('docs');
     expect(roots[0].children[0].children[0].label).toBe('intro');
+  });
+
+  it('unescapes XML entities in a single pass without double-unescaping', () => {
+    const xml = `<urlset><url><loc>https://example.com/search?a=1&amp;b=2&amp;amp;c=3</loc></url></urlset>`;
+    const parsed = parseSitemapXml(xml, 'https://example.com');
+    expect(parsed.urls).toEqual(['https://example.com/search?a=1&b=2&amp;c=3']);
+  });
+
+  it('generates prefixed unique IDs via crypto APIs', () => {
+    const id1 = createId('asset');
+    const id2 = createId('asset');
+    expect(id1).toMatch(/^asset_[a-z0-9]+_[a-f0-9]{8}$/);
+    expect(id2).toMatch(/^asset_[a-z0-9]+_[a-f0-9]{8}$/);
+    expect(id1).not.toBe(id2);
   });
 });
